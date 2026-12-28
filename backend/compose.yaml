@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: bookeasy
+    volumes:
+      - bookeasy-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bookeasy"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      DATABASE_URL: postgres://postgres:secret@db:5432/bookeasy
+      JWT_ACCESS_SECRET: local-docker-test-secret-0123456789abcdef
+    depends_on:
+      db:
+        condition: service_healthy
+
+  test-db:
+    image: postgres:17
+    profiles: ["test"]
+    environment:
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: bookeasy_test
+    ports:
+      - "5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bookeasy_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  bookeasy-pgdata:
+    external: true

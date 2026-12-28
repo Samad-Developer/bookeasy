@@ -1,14 +1,15 @@
 {
   "name": "backend",
   "version": "1.0.0",
+  "packageManager": "pnpm@10.27.0",
   "description": "",
   "main": "index.js",
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "create-admin": "tsx src/scripts/create-admin.ts",
     "migrate": "node-pg-migrate -m migrations --envPath .env --migration-file-language sql"
@@ -30,7 +31,8 @@
     "multer": "^2.5.0",
     "pg": "^8.23.1",
     "sharp": "^0.35.5",
-    "zod": "^4.6.5"
+    "zod": "^4.6.5",
+    "node-pg-migrate": "^9.0.0"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",
@@ -41,7 +43,6 @@
     "@types/node": "^26.6.4",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
-    "node-pg-migrate": "^9.0.0",
     "supertest": "^7.3.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
